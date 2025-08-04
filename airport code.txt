@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airport Phrases Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 20px; }
+    .quiz-container { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 600px; margin: auto; }
+    .question { margin-bottom: 15px; font-weight: bold; }
+    .options { margin-bottom: 20px; }
+    button { background-color: #007BFF; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+    button:hover { background-color: #0056b3; }
+    .result { font-weight: bold; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h2>Airport Phrases Quiz</h2>
+
+    <div id="quiz">
+      <div class="question">1. You arrive at the airport and want to know where to check in. What do you ask?</div>
+      <div class="options">
+        <input type="radio" name="q1" value="correct"> a) Where is the check-in counter?<br>
+        <input type="radio" name="q1" value="wrong"> b) Can I get a boarding pass?<br>
+        <input type="radio" name="q1" value="wrong"> c) Where is my gate?
+      </div>
+
+      <div class="question">2. You need to ask for help with your luggage. What do you say?</div>
+      <div class="options">
+        <input type="radio" name="q2" value="correct"> a) Could you help me with my luggage?<br>
+        <input type="radio" name="q2" value="wrong"> b) Where can I buy a souvenir?<br>
+        <input type="radio" name="q2" value="wrong"> c) Is this seat taken?
+      </div>
+
+      <div class="question">3. Your flight is delayed. What do you ask at the information desk?</div>
+      <div class="options">
+        <input type="radio" name="q3" value="wrong"> a) Where is the nearest restroom?<br>
+        <input type="radio" name="q3" value="wrong"> b) Can I have a window seat?<br>
+        <input type="radio" name="q3" value="correct"> c) Do you know how long the delay will be?
+      </div>
+
+      <button onclick="checkAnswers()">Submit Answers</button>
+      <div id="result" class="result"></div>
+    </div>
+  </div>
+
+  <script>
+    function checkAnswers() {
+      let correct = 0;
+      const total = 3;
+      const answers = document.querySelectorAll('input[type=radio]:checked');
+      answers.forEach((answer) => {
+        if (answer.value === 'correct') {
+          correct++;
+        }
+      });
+      document.getElementById('result').innerText = `You got ${correct} out of ${total} correct!`;
+    }
+  </script>
+</body>
+</html>
